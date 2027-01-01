@@ -1,80 +1,44 @@
-# StudyMate AI
+# StudyMate AI — PDF Study Assistant
 
-An AI study assistant that answers questions from your own PDF chapters, with numbered citations to the passages it used.
+<p align="center"><strong>Ask questions from study PDFs and receive answers grounded in retrieved passages.</strong></p>
+<p align="center">![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) ![RAG](https://img.shields.io/badge/Architecture-RAG-7C3AED) ![Embeddings](https://img.shields.io/badge/Embeddings-Sentence%20Transformers-0A7B83)</p>
 
-Built with Streamlit, Sentence Transformers and Google Gemini.
+## Overview
+StudyMate AI extracts text from PDF chapters, creates local embeddings, retrieves passages relevant to a question and sends selected context to an AI model to draft an answer.
 
 ## Features
+- Read PDFs from `data/`
+- Split extracted text into overlapping chunks
+- Semantic retrieval with `all-MiniLM-L6-v2`
+- Context-grounded answer generation
+- Cached local search index
 
-- Reads text from PDF files in the `data` folder
-- Finds relevant passages using local embeddings (`all-MiniLM-L6-v2`)
-- Generates answers with Gemini, instructed to use only the retrieved passages
-- Caches the search index in the `store` folder for faster startup
-
-## How it works
-
-1. Each PDF page is split into chunks of up to 900 characters, with a 150-character overlap.
-2. Each chunk is converted into an embedding on your computer.
-3. The chunks most similar to your question are selected.
-4. The question and those chunks are sent to Gemini, which writes the answer.
-
-## Project structure
-
-```
-ai-study-assistant/
-├── app.py        # Streamlit interface
-├── rag.py        # PDF processing, search and answer generation
-├── data/         # Your PDF files
-└── store/        # Generated search index
+## RAG workflow
+```text
+PDF chapters → Text extraction → Chunking → Local embeddings
+Question → Similarity search → Relevant passages
+         → Gemini response with retrieved context
 ```
 
-## Requirements
-
-- Python 3
-- A Google Gemini API key from [Google AI Studio](https://aistudio.google.com)
-- Internet connection
-
-## Installation
-
-Open a terminal in the project folder and run:
-
+## Setup
+```powershell
+git clone https://github.com/sariya2007/StudyMate-AI-RAG.git
+cd StudyMate-AI-RAG
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+Configure your Gemini API key using the variable name read by the current application, then run:
 ```bash
-pip install streamlit sentence-transformers openai PyMuPDF numpy
+streamlit run app.py
 ```
 
-## Usage
+## Add PDFs
+Place PDF files in `data/`. Scanned PDFs may need OCR before their text can be retrieved.
 
-1. Put your PDF files in the `data` folder.
-2. Start the app:
+## Privacy
+Questions and selected passages are sent to the configured AI provider. Do not process confidential documents without permission. Never commit API keys or `.env`.
 
-   ```bash
-   streamlit run app.py
-   ```
-
-3. Open http://localhost:8501.
-4. Enter your Gemini API key. The interface may still label this field "xAI API key".
-5. Ask a question about your chapters.
-
-## Configuration
-
-| Setting | Default | Description |
-|---|---|---|
-| `GEMINI_MODEL` | `gemini-flash-latest` | Environment variable that selects the Gemini model |
-
-The app still reads the API key from a variable named `XAI_API_KEY`. Put your Gemini key there if you set it manually.
-
-## Troubleshooting
-
-| Problem | Solution |
-|---|---|
-| `No PDF files found` | Add PDF files to the `data` folder. |
-| `No readable text was extracted` | Scanned PDFs need OCR before use. |
-| New PDFs are ignored | Delete the `store` folder and restart the app. |
-| `Request timed out` | Check your internet or firewall, try another network, or use a lighter model. |
-| `forrtl ... control-C event` | Appears when the app is stopped with Ctrl+C. |
-
-## Privacy and security
-
-- Your question and the selected PDF passages are sent to Google. On the free tier, Google may use them to improve its services. Do not use confidential documents.
-- Never share your API key or upload it to GitHub.
-- AI answers can be wrong. Verify important points against your textbook.
+## Repository
+[Open StudyMate AI](https://github.com/sariya2007/StudyMate-AI-RAG)
