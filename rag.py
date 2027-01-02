@@ -195,7 +195,7 @@ def retrieve(question, chunks, vectors, source_count=4):
 
 
 # ==========================================
-# GEMINI AI ANSWER GENERATION
+# XAI AI ANSWER GENERATION
 # ==========================================
 
 def answer(question, hits, key):
@@ -208,7 +208,7 @@ def answer(question, hits, key):
 
     if not key or not key.strip():
         raise ValueError(
-            "Gemini API key is missing. Please enter your API key."
+            "xAI API key is missing. Please enter your API key."
         )
 
     context = "\n\n".join(
@@ -221,13 +221,13 @@ def answer(question, hits, key):
     )
 
     model_name = os.getenv(
-        "GEMINI_MODEL",
-        "gemini-flash-latest"
+        "XAI_MODEL",
+        "grok-4.7"
     ).strip()
 
     client = OpenAI(
         api_key=key.strip(),
-        base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+        base_url="https://api.x.ai/v1",
         timeout=60.0,
         max_retries=1
     )
@@ -279,7 +279,7 @@ def answer(question, hits, key):
             details = str(error)
 
         raise RuntimeError(
-            f"Gemini API request failed.\n"
+            f"xAI API request failed.\n"
             f"Model: {model_name}\n"
             f"Status: {status}\n"
             f"Details: {details}"
