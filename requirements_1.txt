@@ -1,7 +1,0 @@
-streamlit
-fastembed
-openai
-pypdf
-numpy
-python-dotenv
-reportlab
