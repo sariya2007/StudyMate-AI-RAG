@@ -17,7 +17,7 @@ StudyMate AI extracts text from PDF chapters, creates local embeddings, retrieve
 ```text
 PDF chapters → Text extraction → Chunking → Local embeddings
 Question → Similarity search → Relevant passages
-         → Gemini response with retrieved context
+         → xAI response with retrieved context
 ```
 
 ## Setup
@@ -29,7 +29,7 @@ py -m venv .venv
 pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
-Configure your Gemini API key using the variable name read by the current application, then run:
+The app uses xAI. The `.env.example` file defines `XAI_API_KEY` and `XAI_MODEL`; add your own xAI API key to `.env`, then run:
 ```bash
 streamlit run app.py
 ```
