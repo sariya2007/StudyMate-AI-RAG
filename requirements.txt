@@ -1,7 +1,7 @@
 streamlit
-fastembed
+sentence-transformers
+PyMuPDF
 openai
-pypdf
 numpy
 python-dotenv
 reportlab
